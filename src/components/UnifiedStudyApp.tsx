@@ -129,6 +129,12 @@ const FEEDBACK_COPY: Record<StudyLanguage, { strong: string; developing: string 
   },
 };
 
+const MENTOR_PROMPT: Record<StudyLanguage, string> = {
+  'en-IN': 'How would you explain the role of {concept} in your notes, and what other idea does it connect to?',
+  'hi-IN': 'आपके नोट्स में {concept} की क्या भूमिका है, और यह किस दूसरे विचार से जुड़ता है?',
+  'te-IN': 'మీ నోట్స్‌లో {concept} పాత్ర ఏమిటి, ఇది ఏ ఇతర ఆలోచనతో సంబంధం కలిగి ఉంది?',
+};
+
 function readSavedState(): SavedStudyState {
   const fallback: SavedStudyState = { title: '', text: '', language: 'en-IN', hintLevel: 1, analysis: null };
   try {
@@ -280,7 +286,6 @@ export function UnifiedStudyApp() {
     if (!answer.trim() || !activeConcept) return;
     const score = scoreAnswer(answer, activeConcept);
     setAnswerScore(score);
-    setHintCount((count) => Math.min(3, count + 1));
     setMentorMessage(score >= 50 ? FEEDBACK_COPY[language].strong : FEEDBACK_COPY[language].developing);
   };
 
@@ -288,7 +293,7 @@ export function UnifiedStudyApp() {
     if (!activeConcept) return;
     const nextHint = Math.min(3, hintCount + 1);
     setHintCount(nextHint);
-    setMentorMessage(getHint(activeConcept, Math.min(hintLevel, nextHint), language));
+    setMentorMessage(getHint(activeConcept, Math.min(3, hintLevel + nextHint - 1), language));
   };
 
   const startVoiceInput = () => {
@@ -604,7 +609,7 @@ export function UnifiedStudyApp() {
                         <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-300/10 text-cyan-200"><Lightbulb size={16} /></div>
                         <div>
                           <div className="text-[10px] font-semibold uppercase tracking-wider text-cyan-200">Mentor prompt</div>
-                          <p className="mt-1.5 text-sm leading-6 text-slate-100">How would you explain the role of <strong>{activeConcept.term}</strong> in your notes, and what other idea does it connect to?</p>
+                          <p className="mt-1.5 text-sm leading-6 text-slate-100">{MENTOR_PROMPT[language].split('{concept}')[0]}<strong>{activeConcept.term}</strong>{MENTOR_PROMPT[language].split('{concept}')[1]}</p>
                           <p className="mt-2 border-l border-white/10 pl-3 text-[11px] leading-5 text-slate-500">Grounded in your source notes. The tutor withholds the extracted explanation while you reason.</p>
                         </div>
                       </div>
