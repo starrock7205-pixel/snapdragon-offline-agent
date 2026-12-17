@@ -1,69 +1,29 @@
-# ⚡ Snapdragon Offline Agent: Edge-Native Study & Lecture Copilot
+# Local Study Lab — Snapdragon Offline Copilot
 
-[![On-Device AI](https://img.shields.io/badge/Snapdragon-NPU%20Accelerated-FF0000?style=for-the-badge&logo=qualcomm)](https://qualcomm.com)
-[![Execution Architecture](https://img.shields.io/badge/Architecture-Sub--20ms%20DAG-blue?style=for-the-badge)]()
-[![Status](https://img.shields.io/badge/Connectivity-100%25%20Offline-success?style=for-the-badge)]()
+Local Study Lab combines Snapdragon's offline-first study workspace with Project Evolve's Socratic practice. It is a static React/TypeScript app designed for GitHub Pages:
 
-> **Snapdragon AI Lab Challenge Entry** — An autonomous, zero-latency, on-device AI copilot designed for offline education and code intelligence, running natively with Qualcomm Snapdragon NPU acceleration.
+**Live app:** https://starrock7205-pixel.github.io/snapdragon-offline-agent/
 
----
+## What it does
 
-## 🌐 Live Application & Repositories
-- 📦 **GitHub Repository:** [https://github.com/starrock7205-pixel/snapdragon-offline-agent](https://github.com/starrock7205-pixel/snapdragon-offline-agent)
-- 🎥 Demo Video: https://drive.google.com/file/d/1chZE2VdGxqxt1-T-2hHNTyTEtB9aJRTE/view?usp=drivesdk
-- 👤 **Lead Architect:** Boya Yashwanth Kumar
+- Paste notes or an article, or load a UTF-8 `.txt` / `.md` file. Three editable-in-app presets cover Newtonian motion, Indian Fundamental Rights, and operating systems / edge NPUs.
+- A deterministic browser-side pipeline tokenizes the source, ranks definition and emphasized-term candidates, extracts source sentences, builds cloze/multiple-choice recall questions, and links concepts that share terms.
+- Review generated flashcards, take a source-grounded quiz, and practice explaining selected concepts with progressive Socratic hints and deterministic keyword/semantic-overlap feedback.
+- Persist source material and the latest study set in this browser's `localStorage`; no account, API key, application server, or model download is required.
+- Optional voice input uses Web Speech only when the browser explicitly supports on-device recognition (`processLocally`). Recognition language can be set to English (India), Hindi, or Telugu. If local recognition is unavailable, the app keeps voice disabled rather than sending audio to a browser service.
 
----
+The parser is deliberately transparent and deterministic, not a cloud LLM. It uses sentence patterns, Markdown emphasis, capitalization, term frequency, and local lexical overlap; source quality affects extraction quality.
 
-## 💡 Problem Statement & Innovation
+## Develop and verify
 
-In environments with limited or zero internet access, cloud-dependent LLMs fail completely. **Snapdragon Offline Agent** solves this by shifting the entire cognitive stack directly to edge hardware. Designed specifically for students, researchers, and developers, it parses study materials, vectorizes PDF knowledge, and executes live code AST debugging entirely **on-device** with sub-20ms response latency.
+Requires Bun and a recent Node.js runtime.
 
----
+```sh
+bun install
+bun run dev
+bun run lint
+bun run test
+bun run build
+```
 
-## 🔥 Key Technical Highlights (Judge Showcase)
-
-### 1. ⚙️ Real-Time Execution DAG Logging
-Decomposes complex agent task orchestration into sub-20ms localized processing stages:
-- `SEARCH_FILES` — Instant local file tree scanning and indexing.
-- `PARSE_PDF` — Zero-cloud parsing and chunking of academic documents.
-- `CODE_AST` — Abstract Syntax Tree parsing for instant code auditing & debugging.
-- `INFER_LLM` — On-device quantized model inference targeting the NPU core.
-
-### 2. 📊 Dynamic NPU Telemetry Monitoring
-Features an integrated hardware status indicator mapping real-time execution states:
-- `NPU CORE: PROCESSING` — Active neural processing unit orchestration during complex reasoning.
-- `NPU CORE: IDLE` — Ultra-low power standby state during standard user interaction.
-
-### 3. 🎓 Interactive Knowledge Engine
-- Automated, off-grid lecture note summarization.
-- On-device interactive quiz generation and auditing tools.
-- Autonomous workspace copilot for instant query resolution.
-
----
-
-## 🛠️ Architecture & Tech Stack
-
-| Layer | Technology Used |
-| :--- | :--- |
-| **Hardware Acceleration** | Qualcomm Snapdragon On-Device NPU / Hexagon Acceleration |
-| **Frontend UI/UX** | React 19, TypeScript, Tailwind CSS, Vite |
-| **AI Orchestration** | Gemini API via Google AI Studio |
-| **Local Runtime** | Node.js / Bun Runtime |
-
----
-
-## 🚀 Local Setup & Execution
-
-```bash
-# 1. Clone the repository
-git clone [https://github.com/starrock7205-pixel/snapdragon-offline-agent.git](https://github.com/starrock7205-pixel/snapdragon-offline-agent.git)
-
-# 2. Navigate to project directory
-cd snapdragon-offline-agent
-
-# 3. Install dependencies
-bun install   # or npm install
-
-# 4. Launch localized dev server
-bun run dev   # or npm run dev
+`vite.config.ts` uses `base: './'` so generated assets resolve under the repository path. Pushing to `main` runs `.github/workflows/pages.yml`, which type-checks, tests, builds, and deploys `dist` to GitHub Pages. Enable **Settings → Pages → Build and deployment → GitHub Actions** for the repository if Pages has not been configured yet.
